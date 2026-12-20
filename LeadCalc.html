@@ -34,6 +34,16 @@
         #0c1220;
     }
 
+    html[dir="rtl"] .bar-leads,
+    html[dir="rtl"] .bar-customers {
+      right: 0;
+      left: auto;
+    }
+
+    html[dir="rtl"] input[type="range"] {
+      background: linear-gradient(270deg, #5bcfe4 0%, #a494ff 100%);
+    }
+
     button, input, select { font: inherit; }
 
     .app {
@@ -435,6 +445,12 @@
           <select id="language">
             <option value="en">🇺🇸 English</option>
             <option value="bg">🇧🇬 Български</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="pt">🇵🇹 Português</option>
+            <option value="ru">🇷🇺 Русский</option>
           </select>
         </div>
         <div class="field">
@@ -525,24 +541,92 @@
     (() => {
       const translations = {
         en: {
-          caption: "Campaign planning, made clear", settings: "Campaign settings", language: "Language", currency: "Currency",
+          pageTitle: "LeadPredictor — Campaign calculator", caption: "Campaign planning, made clear", settings: "Campaign settings", language: "Language", currency: "Currency",
+          currencyOptions: ["USD — US Dollar", "EUR — Euro", "GBP — British Pound", "BGN — Bulgarian Lev"],
           start: "Campaign start", end: "Campaign end", revenue: "Target revenue", order: "Average order value",
           chart: "Your campaign pipeline", subtitle: "Projected outreach needed each month", unit: "PEOPLE",
           prospects: "Prospects", leads: "Leads", customers: "Customers", rates: "Response rates",
           hint: "Adjust to see your forecast update", leadRate: "Lead response rate", prospectRate: "Prospect response rate",
           formula: "We round up to whole people so your target is covered: customers = revenue ÷ average order; leads = customers ÷ lead response; prospects = leads ÷ prospect response.",
           dateError: "Campaign end must be on or after the start date.", valueError: "Enter a target revenue and average order value greater than zero.",
-          month: "Month", axis: "people"
+          month: "Month", axis: "people", results: "Required campaign results"
         },
         bg: {
-          caption: "Планиране на кампании с яснота", settings: "Настройки на кампанията", language: "Език", currency: "Валута",
+          pageTitle: "LeadPredictor — Калкулатор за кампании", caption: "Планиране на кампании с яснота", settings: "Настройки на кампанията", language: "Език", currency: "Валута",
+          currencyOptions: ["USD — Американски долар", "EUR — Евро", "GBP — Британска лира", "BGN — Български лев"],
           start: "Начало на кампанията", end: "Край на кампанията", revenue: "Целеви оборот", order: "Средна стойност на поръчката",
           chart: "Фуния на кампанията", subtitle: "Необходими контакти по месеци", unit: "ДУШИ",
           prospects: "Контакти", leads: "Потенциални клиенти", customers: "Клиенти", rates: "Процент на отговор",
           hint: "Променете стойностите за актуална прогноза", leadRate: "Процент на отговор от потенциални клиенти", prospectRate: "Процент на отговор от контакти",
           formula: "Закръгляме нагоре до цели хора: клиенти = оборот ÷ средна поръчка; потенциални клиенти = клиенти ÷ процент на отговор; контакти = потенциални клиенти ÷ процент на отговор.",
           dateError: "Краят на кампанията трябва да е след началната дата.", valueError: "Въведете целеви оборот и средна поръчка над нула.",
-          month: "Месец", axis: "души"
+          month: "Месец", axis: "души", results: "Необходими резултати от кампанията"
+        },
+        de: {
+          pageTitle: "LeadPredictor — Kampagnenrechner", caption: "Kampagnen klar planen", settings: "Kampagneneinstellungen", language: "Sprache", currency: "Währung",
+          currencyOptions: ["USD — US-Dollar", "EUR — Euro", "GBP — Britisches Pfund", "BGN — Bulgarischer Lew"],
+          start: "Kampagnenstart", end: "Kampagnenende", revenue: "Umsatzziel", order: "Durchschnittlicher Bestellwert",
+          chart: "Dein Kampagnen-Trichter", subtitle: "Benötigte Kontakte pro Monat", unit: "PERSONEN",
+          prospects: "Kontakte", leads: "Interessenten", customers: "Kunden", rates: "Antwortraten",
+          hint: "Passe die Werte an, um die Prognose zu aktualisieren", leadRate: "Antwortrate der Interessenten", prospectRate: "Antwortrate der Kontakte",
+          formula: "Wir runden auf ganze Personen auf: Kunden = Umsatz ÷ durchschnittlicher Bestellwert; Interessenten = Kunden ÷ Antwortrate; Kontakte = Interessenten ÷ Antwortrate.",
+          dateError: "Das Kampagnenende muss am oder nach dem Startdatum liegen.", valueError: "Umsatzziel und durchschnittlicher Bestellwert müssen größer als null sein.",
+          month: "Monat", axis: "Personen", results: "Benötigte Kampagnenergebnisse"
+        },
+        fr: {
+          pageTitle: "LeadPredictor — Calculateur de campagne", caption: "Planifiez vos campagnes en toute clarté", settings: "Paramètres de la campagne", language: "Langue", currency: "Devise",
+          currencyOptions: ["USD — Dollar américain", "EUR — Euro", "GBP — Livre sterling", "BGN — Lev bulgare"],
+          start: "Début de la campagne", end: "Fin de la campagne", revenue: "Chiffre d’affaires cible", order: "Valeur moyenne d’une commande",
+          chart: "Entonnoir de campagne", subtitle: "Contacts nécessaires par mois", unit: "PERSONNES",
+          prospects: "Contacts", leads: "Prospects qualifiés", customers: "Clients", rates: "Taux de réponse",
+          hint: "Modifiez les taux pour actualiser vos prévisions", leadRate: "Taux de réponse des prospects", prospectRate: "Taux de réponse des contacts",
+          formula: "Les nombres de personnes sont arrondis à l’entier supérieur : clients = chiffre d’affaires ÷ valeur moyenne d’une commande ; prospects qualifiés = clients ÷ taux de réponse ; contacts = prospects qualifiés ÷ taux de réponse.",
+          dateError: "La fin de la campagne doit être égale ou postérieure à sa date de début.", valueError: "Le chiffre d’affaires cible et la valeur moyenne d’une commande doivent être supérieurs à zéro.",
+          month: "Mois", axis: "personnes", results: "Résultats requis pour la campagne"
+        },
+        ar: {
+          pageTitle: "LeadPredictor — حاسبة الحملات", caption: "خطّط لحملاتك بوضوح", settings: "إعدادات الحملة", language: "اللغة", currency: "العملة",
+          currencyOptions: ["USD — الدولار الأمريكي", "EUR — اليورو", "GBP — الجنيه الإسترليني", "BGN — الليف البلغاري"],
+          start: "تاريخ بدء الحملة", end: "تاريخ انتهاء الحملة", revenue: "الإيرادات المستهدفة", order: "متوسط قيمة الطلب",
+          chart: "مسار الحملة", subtitle: "جهات التواصل المطلوبة شهريًا", unit: "الأشخاص",
+          prospects: "جهات الاتصال", leads: "العملاء المحتملون", customers: "العملاء", rates: "معدلات الاستجابة",
+          hint: "عدّل القيم لتحديث التوقعات", leadRate: "معدل استجابة العملاء المحتملين", prospectRate: "معدل استجابة جهات الاتصال",
+          formula: "نقرّب العدد إلى الأعلى لضمان تحقيق الهدف: العملاء = الإيرادات ÷ متوسط قيمة الطلب؛ العملاء المحتملون = العملاء ÷ معدل الاستجابة؛ جهات الاتصال = العملاء المحتملون ÷ معدل الاستجابة.",
+          dateError: "يجب أن يكون تاريخ انتهاء الحملة في تاريخ البدء أو بعده.", valueError: "أدخل إيرادات مستهدفة ومتوسط قيمة طلب أكبر من صفر.",
+          month: "الشهر", axis: "الأشخاص", results: "النتائج المطلوبة للحملة"
+        },
+        es: {
+          pageTitle: "LeadPredictor — Calculadora de campañas", caption: "Planifica campañas con claridad", settings: "Configuración de campaña", language: "Idioma", currency: "Moneda",
+          currencyOptions: ["USD — Dólar estadounidense", "EUR — Euro", "GBP — Libra esterlina", "BGN — Lev búlgaro"],
+          start: "Inicio de la campaña", end: "Fin de la campaña", revenue: "Ingresos objetivo", order: "Valor medio del pedido",
+          chart: "Embudo de campaña", subtitle: "Contactos necesarios por mes", unit: "PERSONAS",
+          prospects: "Contactos", leads: "Clientes potenciales", customers: "Clientes", rates: "Tasas de respuesta",
+          hint: "Ajusta las tasas para actualizar la previsión", leadRate: "Tasa de respuesta de clientes potenciales", prospectRate: "Tasa de respuesta de contactos",
+          formula: "Redondeamos al alza para alcanzar el objetivo: clientes = ingresos ÷ valor medio del pedido; clientes potenciales = clientes ÷ tasa de respuesta; contactos = clientes potenciales ÷ tasa de respuesta.",
+          dateError: "La fecha de fin debe ser igual o posterior a la fecha de inicio.", valueError: "Los ingresos objetivo y el valor medio del pedido deben ser mayores que cero.",
+          month: "Mes", axis: "personas", results: "Resultados necesarios de la campaña"
+        },
+        pt: {
+          pageTitle: "LeadPredictor — Calculadora de campanhas", caption: "Planeie campanhas com clareza", settings: "Definições da campanha", language: "Idioma", currency: "Moeda",
+          currencyOptions: ["USD — Dólar americano", "EUR — Euro", "GBP — Libra esterlina", "BGN — Lev búlgaro"],
+          start: "Início da campanha", end: "Fim da campanha", revenue: "Faturação pretendida", order: "Valor médio da encomenda",
+          chart: "Funil da campanha", subtitle: "Contactos necessários por mês", unit: "PESSOAS",
+          prospects: "Contactos", leads: "Potenciais clientes", customers: "Clientes", rates: "Taxas de resposta",
+          hint: "Ajuste as taxas para atualizar a previsão", leadRate: "Taxa de resposta dos potenciais clientes", prospectRate: "Taxa de resposta dos contactos",
+          formula: "Arredondamos para cima para atingir o objetivo: clientes = faturação ÷ valor médio da encomenda; potenciais clientes = clientes ÷ taxa de resposta; contactos = potenciais clientes ÷ taxa de resposta.",
+          dateError: "A data de fim tem de ser igual ou posterior à data de início.", valueError: "A faturação pretendida e o valor médio da encomenda têm de ser superiores a zero.",
+          month: "Mês", axis: "pessoas", results: "Resultados necessários da campanha"
+        },
+        ru: {
+          pageTitle: "LeadPredictor — Калькулятор кампании", caption: "Планируйте кампании с ясной целью", settings: "Настройки кампании", language: "Язык", currency: "Валюта",
+          currencyOptions: ["USD — Доллар США", "EUR — Евро", "GBP — Фунт стерлингов", "BGN — Болгарский лев"],
+          start: "Начало кампании", end: "Окончание кампании", revenue: "Целевой доход", order: "Средний чек",
+          chart: "Воронка кампании", subtitle: "Необходимые контакты по месяцам", unit: "ЧЕЛОВЕК",
+          prospects: "Контакты", leads: "Потенциальные клиенты", customers: "Клиенты", rates: "Процент отклика",
+          hint: "Измените показатели, чтобы обновить прогноз", leadRate: "Отклик потенциальных клиентов", prospectRate: "Отклик контактов",
+          formula: "Округляем количество людей вверх: клиенты = доход ÷ средний чек; потенциальные клиенты = клиенты ÷ процент отклика; контакты = потенциальные клиенты ÷ процент отклика.",
+          dateError: "Дата окончания кампании должна быть не раньше даты начала.", valueError: "Целевой доход и средний чек должны быть больше нуля.",
+          month: "Месяц", axis: "человек", results: "Необходимые результаты кампании"
         }
       };
       const currencies = { USD: "$", EUR: "€", GBP: "£", BGN: "лв" };
@@ -578,25 +662,36 @@
           }[id];
           document.getElementById(id).textContent = text[key];
         });
+        document.title = text.pageTitle;
         document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
         document.getElementById("legend-prospects").textContent = text.prospects;
         document.getElementById("legend-leads").textContent = text.leads;
         document.getElementById("legend-customers").textContent = text.customers;
+        document.querySelectorAll("#currency option").forEach((option, index) => {
+          option.textContent = text.currencyOptions[index];
+        });
         document.getElementById("currency").setAttribute("aria-label", text.currency);
         document.getElementById("revenue").setAttribute("aria-label", text.revenue);
         document.getElementById("order-value").setAttribute("aria-label", text.order);
         document.getElementById("chart").setAttribute("aria-label", `${text.subtitle}: ${text.prospects}, ${text.leads}, ${text.customers}`);
+        document.querySelector(".metrics").setAttribute("aria-label", text.results);
         document.querySelectorAll(".currency-symbol").forEach((symbol) => {
           symbol.textContent = currencies[document.getElementById("currency").value];
         });
 
         const leadRatePercent = leadResponse * 100;
         const prospectRatePercent = prospectResponse * 100;
-        document.getElementById("lead-rate-output").textContent = `${leadRatePercent.toFixed(2)}%`;
-        document.getElementById("prospect-rate-output").textContent = `${prospectRatePercent.toFixed(2)}%`;
-        document.getElementById("prospects-rate").textContent = "100%";
-        document.getElementById("leads-rate").textContent = `${prospectRatePercent.toFixed(0)}%`;
-        document.getElementById("customers-rate").textContent = `${leadRatePercent.toFixed(0)}%`;
+        const formatPercent = (value, decimals) => new Intl.NumberFormat(lang, {
+          style: "percent",
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        }).format(value);
+        document.getElementById("lead-rate-output").textContent = formatPercent(leadResponse, 2);
+        document.getElementById("prospect-rate-output").textContent = formatPercent(prospectResponse, 2);
+        document.getElementById("prospects-rate").textContent = formatPercent(1, 0);
+        document.getElementById("leads-rate").textContent = formatPercent(prospectResponse, 0);
+        document.getElementById("customers-rate").textContent = formatPercent(leadResponse, 0);
 
         if (!start || !end || new Date(`${end}T00:00:00`) < new Date(`${start}T00:00:00`)) {
           error.textContent = text.dateError;
@@ -633,7 +728,7 @@
           const monthCustomers = Math.ceil(customers * fraction);
           const row = document.createElement("div");
           row.className = "chart-row";
-          row.title = `${text.month} ${i}: ${monthProspects.toLocaleString(lang)} ${text.prospects.toLowerCase()}, ${monthLeads.toLocaleString(lang)} ${text.leads.toLowerCase()}, ${monthCustomers.toLocaleString(lang)} ${text.customers.toLowerCase()}`;
+          row.title = `${text.month} ${i}: ${text.prospects} ${monthProspects.toLocaleString(lang)} · ${text.leads} ${monthLeads.toLocaleString(lang)} · ${text.customers} ${monthCustomers.toLocaleString(lang)}`;
           const label = document.createElement("span");
           label.className = "month-label";
           label.textContent = `${text.month} ${i}`;
